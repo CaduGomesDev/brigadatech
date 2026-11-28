@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 
 const shinyStyle: React.CSSProperties = {
-  backgroundImage: 'linear-gradient(to right, #5C0000 0%, #FF8080 30%, #FF1744 50%, #FF8080 70%, #5C0000 100%)',
+  backgroundImage: 'linear-gradient(to right, #E11D2E 0%, #B0101F 12.5%, #ffffff 32.5%, #E11D2E 50%, #B0101F 67.5%, #E11D2E 87.5%, #E11D2E 100%)',
   backgroundSize: '200% auto',
   WebkitBackgroundClip: 'text',
   backgroundClip: 'text',

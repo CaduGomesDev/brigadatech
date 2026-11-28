@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { LogOut, User, ChevronDown, Menu } from 'lucide-react'
+import { ReactNode, useState } from 'react'
+import { LogOut, User, ChevronDown, Menu, Bell } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useToast } from '../../contexts/ToastContext'
 import { useNavigate } from 'react-router-dom'
@@ -8,9 +8,13 @@ import { GlobalSearch } from './GlobalSearch'
 interface HeaderProps {
   title?: string
   onMenuToggle?: () => void
+  /** Saudação à esquerda; quando presente, a busca vai para a direita */
+  greeting?: ReactNode
+  /** Linha de números rápidos abaixo da barra principal */
+  summary?: ReactNode
 }
 
-export function Header({ onMenuToggle }: HeaderProps) {
+export function Header({ onMenuToggle, greeting, summary }: HeaderProps) {
   const { profile, signOut } = useAuth()
   const { success } = useToast()
   const navigate = useNavigate()
@@ -23,9 +27,10 @@ export function Header({ onMenuToggle }: HeaderProps) {
   }
 
   return (
-    <header className="h-14 md:h-16 flex items-center justify-between gap-3 px-4 md:px-6 bg-transparent border-b border-white/10 flex-shrink-0 relative z-10">
-      {/* Left: hamburger (mobile) + search */}
-      <div className="flex items-center gap-3">
+    <header className="h-14 md:h-16 flex flex-col justify-center flex-shrink-0 relative z-10 border-b border-white/10 bg-transparent px-4 md:px-6">
+     <div className="flex items-center justify-between gap-3">
+      {/* Left: hamburger (mobile) + greeting or search */}
+      <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onMenuToggle}
           className="md:hidden w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-white hover:bg-brand-gray-700 transition-all flex-shrink-0"
@@ -33,13 +38,31 @@ export function Header({ onMenuToggle }: HeaderProps) {
         >
           <Menu size={20} />
         </button>
-        <div className="hidden md:block w-64">
-          <GlobalSearch />
-        </div>
+        {greeting ? (
+          <div className="min-w-0">{greeting}</div>
+        ) : (
+          <div className="hidden md:block w-64">
+            <GlobalSearch />
+          </div>
+        )}
       </div>
 
-      {/* Right: user menu */}
-      <div className="flex items-center gap-2 md:gap-3">
+      {/* Right: search (with greeting) + user menu */}
+      <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
+        {greeting && (
+          <div className="hidden md:block w-64">
+            <GlobalSearch />
+          </div>
+        )}
+        <button
+          onClick={() => navigate('/notificacoes')}
+          className="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-white hover:bg-white/[0.06] transition-all"
+          aria-label="Notificações"
+          title="Notificações"
+        >
+          <Bell size={18} />
+        </button>
+        <div className="hidden md:block w-px h-6 bg-white/10" />
         {/* User dropdown */}
         <div className="relative flex-shrink-0">
           <button
@@ -99,6 +122,9 @@ export function Header({ onMenuToggle }: HeaderProps) {
           )}
         </div>
       </div>
+     </div>
+
+      {summary && <div className="flex flex-wrap items-center gap-2">{summary}</div>}
     </header>
   )
 }

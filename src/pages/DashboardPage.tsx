@@ -117,14 +117,21 @@ export function DashboardPage() {
   return (
     <Layout title="Dashboard Analítico">
       <div className="space-y-6 animate-fade-in">
-        <div>
-          <h2 className="text-xl md:text-2xl font-black text-white">
-            Olá, {profile?.nome?.split(' ')[0] || 'Brigadista'} 👋
-          </h2>
-          <p className="text-gray-500 text-xs md:text-sm mt-1 capitalize">
-            {format(new Date(), "EEEE', 'dd/MM/yyyy", { locale: ptBR })}
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-xl md:text-2xl font-black text-white">Dashboard</h2>
+            <p className="text-gray-500 text-xs md:text-sm mt-1">
+              Olá, <span className="text-white font-semibold">{profile?.nome?.split(' ')[0] || 'Brigadista'}</span>
+              {' — '}
+              <span className="capitalize">{format(new Date(), "EEEE', 'dd/MM/yyyy", { locale: ptBR })}</span>
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <SummaryPill label="Operacionais hoje" value={stats?.hojeOperacional} loading={loading} accent />
+            <SummaryPill label="Registros hoje" value={stats?.hoje} loading={loading} />
+          </div>
         </div>
+
 
         <MateriaisAlertBanner />
 
@@ -137,5 +144,21 @@ export function DashboardPage() {
         />
       </div>
     </Layout>
+  )
+}
+
+function SummaryPill({ label, value, loading, accent }: {
+  label: string
+  value?: number
+  loading: boolean
+  accent?: boolean
+}) {
+  return (
+    <span className="inline-flex items-baseline gap-1.5 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs text-gray-400 tabular-nums">
+      {label}
+      <b className={`text-sm font-bold ${accent ? 'text-brand-red' : 'text-white'}`}>
+        {loading ? '…' : (value ?? 0)}
+      </b>
+    </span>
   )
 }
