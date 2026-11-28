@@ -6,13 +6,13 @@ import { useAuth } from '../../contexts/AuthContext'
 import { useToast } from '../../contexts/ToastContext'
 
 const shinyStyle: React.CSSProperties = {
-  backgroundImage: 'linear-gradient(100deg, #DC2626 0%, #DC2626 42%, #FF1744 47%, #FFFFFF 50%, #FF1744 53%, #DC2626 58%, #DC2626 100%)',
-  backgroundSize: '300% auto',
+  // Mesmo brilho do ContabilizeTech (auth-tech, tema escuro), na paleta vermelha.
+  backgroundImage: 'linear-gradient(to right, #F05252 0%, #C81E1E 12.5%, #ffffff 32.5%, #F05252 50%, #C81E1E 67.5%, #F05252 87.5%, #F05252 100%)',
+  backgroundSize: '200% auto',
   WebkitBackgroundClip: 'text',
   backgroundClip: 'text',
   color: 'transparent',
   WebkitTextFillColor: 'transparent',
-  filter: 'url(#c3-noise)',
 }
 
 export function LoginForm() {
