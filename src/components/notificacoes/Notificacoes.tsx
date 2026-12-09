@@ -173,6 +173,7 @@ export function Notificacoes() {
             onClick={load}
             className="w-9 h-9 flex items-center justify-center rounded-xl text-brand-gray-400 hover:text-white hover:bg-white/[0.06] transition-all"
             title="Atualizar"
+            aria-label="Atualizar"
           >
             <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
           </button>

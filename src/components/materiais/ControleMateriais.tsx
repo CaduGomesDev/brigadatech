@@ -1140,7 +1140,7 @@ function AnexosSection({ materialId, canManage }: { materialId: string; canManag
       )}
 
       {loading ? (
-        <p className="text-sm text-gray-600">Carregando anexos...</p>
+        <div className="space-y-2" aria-label="Carregando anexos">{[0, 1].map(i => <div key={i} className="fx-skel h-10 rounded-xl" />)}</div>
       ) : anexos.length === 0 ? (
         <p className="text-sm text-gray-600">Nenhum anexo enviado ainda.</p>
       ) : (
