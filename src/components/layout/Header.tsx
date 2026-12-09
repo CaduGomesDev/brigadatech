@@ -73,7 +73,7 @@ export function Header({ onMenuToggle, greeting, summary }: HeaderProps) {
               <span className="text-xs font-bold text-brand-red">
                 {profile?.nome?.charAt(0)?.toUpperCase() || 'U'}
               </span>
-              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-brand-gray-900" />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-brand-gray-900 fx-ping-dot" />
             </div>
             <span className="hidden md:block text-sm font-semibold text-white truncate max-w-[140px]">
               {profile?.nome || 'Usuário'}

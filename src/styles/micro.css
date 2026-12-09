@@ -1,0 +1,204 @@
+/* ──────────────────────────────────────────────────────────────
+   Micro-interações globais
+   Os ícones do lucide-react já vêm com a classe `lucide-<nome>`,
+   então tudo aqui é aplicado automaticamente: o hover do elemento
+   clicável que contém o ícone (link, botão, item de menu, label)
+   dispara a animação correspondente.
+   Para forçar em outro elemento, use a classe `.ai-hover`.
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  --fx-color: var(--color-brand-red);
+}
+
+/* Base: partes do SVG transformam em relação ao viewBox 24×24 */
+:is(a, button, label, summary, [role="button"], [role="menuitem"], [role="tab"], .ai-hover) .lucide {
+  overflow: visible;
+  transition: transform .3s ease;
+}
+:is(a, button, label, summary, [role="button"], [role="menuitem"], [role="tab"], .ai-hover) .lucide * {
+  transform-box: view-box;
+  transition: transform .3s ease, opacity .2s ease;
+}
+
+:is(a, button, label, summary, [role="button"], [role="menuitem"], [role="tab"], .ai-hover):is(:hover, :focus-visible) {
+
+  /* Config · gira */
+  .lucide-settings, .lucide-settings-2, .lucide-cog, .lucide-wrench, .lucide-sliders-horizontal {
+    transform: rotate(180deg);
+    transition-duration: .6s;
+    transition-timing-function: cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  /* Perfil · pulo (cabeça) */
+  :is(.lucide-user, .lucide-user-plus, .lucide-users, .lucide-circle-user, .lucide-user-round) circle {
+    animation: ai-hop .5s ease;
+  }
+
+  /* Sino · toca */
+  .lucide-bell, .lucide-bell-ring, .lucide-bell-dot {
+    transform-origin: 50% 10%;
+    animation: ai-ring .8s ease;
+  }
+
+  /* Lixeira · abre a tampa (1ª e 3ª partes = tampa) */
+  :is(.lucide-trash, .lucide-trash-2) :is(:nth-child(1), :nth-child(3)) {
+    transform-origin: 3px 6px;
+    transform: translateY(-2px) rotate(-12deg);
+  }
+
+  /* Coração · pulsa */
+  .lucide-heart { animation: ai-beat .8s ease; }
+
+  /* Busca · inclina */
+  .lucide-search { transform: rotate(-12deg) scale(1.1); }
+
+  /* Menu · vira X (ordem no Lucide: meio, topo, base) */
+  .lucide-menu line { transform-origin: 12px 12px; }
+  .lucide-menu line:nth-child(1) { opacity: 0; }
+  .lucide-menu line:nth-child(2) { transform: translateY(6px) rotate(45deg); }
+  .lucide-menu line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* Sair · seta empurra */
+  .lucide-log-out :is(polyline, line) { transform: translateX(3px); }
+
+  /* Download · seta desce */
+  :is(.lucide-download, .lucide-arrow-down-to-line) :is(polyline, line),
+  .lucide-file-down path:nth-child(n+3),
+  .lucide-cloud-download path:nth-child(n+2) {
+    animation: ai-down .7s ease;
+  }
+
+  /* Upload · seta sobe */
+  :is(.lucide-upload, .lucide-arrow-up-from-line) :is(polyline, line),
+  .lucide-paperclip,
+  .lucide-cloud-upload path:nth-child(n+2) {
+    animation: ai-up .7s ease;
+  }
+
+  /* Cadeado · abre */
+  :is(.lucide-lock, .lucide-lock-keyhole) path { transform: translateY(-3px); }
+  .lucide-shield, .lucide-shield-check { animation: ai-hop .5s ease; }
+
+  /* Olho · pisca */
+  .lucide-eye, .lucide-eye-off {
+    transform-origin: center;
+    animation: ai-blink .45s ease;
+  }
+
+  /* Estrela · gira e cresce */
+  .lucide-star, .lucide-sparkles, .lucide-award {
+    transform: rotate(72deg) scale(1.15);
+    transition-duration: .5s;
+    transition-timing-function: cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  /* Copiar · folhas separam */
+  :is(.lucide-copy, .lucide-clipboard, .lucide-clipboard-list, .lucide-clipboard-plus) :first-child { transform: translate(1px, 1px); }
+  :is(.lucide-copy, .lucide-clipboard, .lucide-clipboard-list, .lucide-clipboard-plus) :nth-child(2) { transform: translate(-1px, -1px); }
+
+  /* Casa · balança */
+  .lucide-house, .lucide-home, .lucide-layout-dashboard {
+    transform-origin: 50% 100%;
+    animation: ai-wobble .6s ease;
+  }
+
+  /* Mensagem · pula */
+  .lucide-message-circle, .lucide-message-square, .lucide-mail, .lucide-inbox, .lucide-send {
+    animation: ai-jump .5s ease;
+  }
+
+  /* Carrinho · anda */
+  .lucide-shopping-cart, .lucide-shopping-bag, .lucide-store { animation: ai-roll .6s ease; }
+
+  /* Atualizar · gira 360° */
+  .lucide-refresh-cw, .lucide-rotate-cw, .lucide-rotate-ccw {
+    transform: rotate(360deg);
+    transition-duration: .7s;
+  }
+
+  /* Adicionar · gira 90° */
+  .lucide-plus, .lucide-circle-plus, .lucide-plus-circle { transform: rotate(90deg); }
+
+  /* Check · desenha */
+  :is(.lucide-check, .lucide-circle-check, .lucide-circle-check-big) :is(path, polyline) {
+    stroke-dasharray: 1;
+    animation: ai-draw .5s ease;
+  }
+
+  /* Genérica: qualquer outro ícone interativo */
+  .lucide:not(
+    .lucide-settings, .lucide-settings-2, .lucide-cog, .lucide-wrench, .lucide-sliders-horizontal,
+    .lucide-user, .lucide-user-plus, .lucide-users, .lucide-circle-user, .lucide-user-round,
+    .lucide-bell, .lucide-bell-ring, .lucide-bell-dot, .lucide-trash, .lucide-trash-2,
+    .lucide-heart, .lucide-search, .lucide-menu, .lucide-log-out,
+    .lucide-download, .lucide-arrow-down-to-line, .lucide-file-down, .lucide-cloud-download,
+    .lucide-upload, .lucide-arrow-up-from-line, .lucide-paperclip, .lucide-cloud-upload,
+    .lucide-lock, .lucide-lock-keyhole, .lucide-shield, .lucide-shield-check,
+    .lucide-eye, .lucide-eye-off, .lucide-star, .lucide-sparkles, .lucide-award,
+    .lucide-copy, .lucide-clipboard, .lucide-clipboard-list, .lucide-clipboard-plus,
+    .lucide-house, .lucide-home, .lucide-layout-dashboard,
+    .lucide-message-circle, .lucide-message-square, .lucide-mail, .lucide-inbox, .lucide-send,
+    .lucide-shopping-cart, .lucide-shopping-bag, .lucide-store,
+    .lucide-refresh-cw, .lucide-rotate-cw, .lucide-rotate-ccw,
+    .lucide-plus, .lucide-circle-plus, .lucide-plus-circle,
+    .lucide-check, .lucide-circle-check, .lucide-circle-check-big,
+    .lucide-loader-circle, .lucide-loader, .animate-spin
+  ) {
+    transform: scale(1.1) rotate(-8deg);
+  }
+}
+
+/* Check desenhado precisa do comprimento normalizado */
+:is(.lucide-check, .lucide-circle-check, .lucide-circle-check-big) :is(path, polyline) {
+  stroke-dasharray: none;
+}
+
+@keyframes ai-hop    { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-3px); } 70% { transform: translateY(1px); } }
+@keyframes ai-ring   { 0%,100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+@keyframes ai-beat   { 0%,100% { transform: scale(1); } 20% { transform: scale(1.22); } 40% { transform: scale(.95); } 60% { transform: scale(1.12); } }
+@keyframes ai-down   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@keyframes ai-up     { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes ai-blink  { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.1); } }
+@keyframes ai-wobble { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-2deg); } }
+@keyframes ai-jump   { 0%,100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-3px) scale(1.05); } }
+@keyframes ai-roll   { 0%,100% { transform: translateX(0); } 40% { transform: translateX(3px); } 70% { transform: translateX(-1px); } }
+@keyframes ai-draw   { from { stroke-dashoffset: 30; stroke-dasharray: 30; } to { stroke-dashoffset: 0; stroke-dasharray: 30; } }
+
+/* ── Botões: leve "afundar" ao clicar ── */
+button:not(:disabled):active, [role="button"]:active {
+  transform: scale(.97);
+}
+
+/* ── Skeleton ── */
+.fx-skel {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--color-brand-gray-800) 25%, var(--color-brand-gray-600) 50%, var(--color-brand-gray-800) 75%);
+  background-size: 200% 100%;
+  animation: fx-sk 1.4s ease infinite;
+}
+@keyframes fx-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ── Bolinha pulsando (online / ao vivo) ── */
+.fx-ping-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: inherit;
+  animation: fx-ping 1.4s cubic-bezier(0, 0, .2, 1) infinite;
+}
+@keyframes fx-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+
+/* ── Três pontinhos (digitando…) ── */
+.fx-dots { display: inline-flex; gap: 5px; }
+.fx-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-brand-gray-300); animation: fx-bounce 1s ease-in-out infinite; }
+.fx-dots i:nth-child(2) { animation-delay: .15s; }
+.fx-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes fx-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+/* ── Acessibilidade ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
