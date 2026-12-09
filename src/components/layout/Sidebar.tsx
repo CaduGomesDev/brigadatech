@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef, useLayoutEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
   PlusCircle, LayoutDashboard,
@@ -145,6 +145,14 @@ function SectionLabel({ label }: { label: string }) {
 function NavContent({ onItemClick }: { onItemClick?: () => void }) {
   const { profile } = useAuth()
   const unreadCount = useUnreadNotificacoes()
+  const scrollRef = useRef<HTMLDivElement>(null)
+
+  // A sidebar é remontada a cada troca de página: restaura a rolagem salva
+  useLayoutEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = Number(sessionStorage.getItem('sidebar-scroll') ?? 0)
+    }
+  }, [])
 
   const filterByPermission = (items: NavItem[]) =>
     items.filter(item => {
@@ -171,7 +179,11 @@ function NavContent({ onItemClick }: { onItemClick?: () => void }) {
     <nav className="flex flex-col flex-1 overflow-hidden">
 
       {/* ── Seções superiores (scrollable) ── */}
-      <div className="flex-1 overflow-y-auto py-4">
+      <div
+        ref={scrollRef}
+        onScroll={e => sessionStorage.setItem('sidebar-scroll', String(e.currentTarget.scrollTop))}
+        className="flex-1 overflow-y-auto py-4"
+      >
 
         {/* ATENDIMENTO */}
         {visibleAtendimento.length > 0 && (
@@ -224,7 +236,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
       <aside
         className={`
           fixed top-0 left-0 h-screen z-50 flex flex-col
-          bg-brand-gray-900 shadow-[8px_0_40px_rgba(0,0,0,0.7)]
+          bg-[#1C1E24] shadow-[8px_0_40px_rgba(0,0,0,0.7)]
           transition-transform duration-300 ease-in-out
           w-72 md:hidden
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}
@@ -254,7 +266,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
       <aside
         className={`
           relative hidden md:flex flex-col h-screen w-[240px]
-          bg-brand-gray-900 shadow-[4px_0_24px_rgba(0,0,0,0.4)]
+          bg-[#1C1E24] shadow-[4px_0_24px_rgba(0,0,0,0.4)]
           flex-shrink-0
         `}
       >
