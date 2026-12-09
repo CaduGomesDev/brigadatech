@@ -11,11 +11,11 @@
   --color-brand-red-dark:   #9B0013;
   --color-brand-red-light:  #E8001F;
   --color-brand-black:      #0B0C10;
-  --color-brand-gray-900:   #161925;
-  --color-brand-gray-800:   #1E2235;
-  --color-brand-gray-700:   #252A3A;
-  --color-brand-gray-600:   #2E3347;
-  --color-brand-gray-500:   #3D4460;
+  --color-brand-gray-900:   #242424;
+  --color-brand-gray-800:   #2A2A2A;
+  --color-brand-gray-700:   #303030;
+  --color-brand-gray-600:   #383838;
+  --color-brand-gray-500:   #474747;
   --color-brand-gray-400:   #64748B;
   --color-brand-gray-300:   #94A3B8;
   --color-brand-gray-200:   #CBD5E1;
@@ -359,7 +359,7 @@
 
 /* Tooltip padrão (fallback quando não há content customizado) */
 .recharts-default-tooltip {
-  background-color: #161925 !important;
+  background-color: #242424 !important;
   border: 1px solid rgba(196, 0, 24, 0.45) !important;
   border-radius: 12px !important;
   box-shadow: 0 0 24px rgba(196, 0, 24, 0.15) !important;

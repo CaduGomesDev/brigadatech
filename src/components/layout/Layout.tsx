@@ -13,7 +13,7 @@ export function Layout({ children, title, headerGreeting, headerSummary }: Layou
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="flex h-screen bg-[#2A2D35] overflow-hidden">
+    <div className="flex h-screen bg-[#1C1C1C] overflow-hidden">
       <Sidebar mobileOpen={sidebarOpen} onMobileClose={() => setSidebarOpen(false)} />
       <div className="flex flex-col flex-1 overflow-hidden min-w-0 max-w-full">
         <Header

@@ -236,7 +236,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
       <aside
         className={`
           fixed top-0 left-0 h-screen z-50 flex flex-col
-          bg-[#1C1E24] shadow-[8px_0_40px_rgba(0,0,0,0.7)]
+          bg-[#141414] border-r border-white/10 shadow-[8px_0_40px_rgba(0,0,0,0.7)]
           transition-transform duration-300 ease-in-out
           w-72 md:hidden
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}
@@ -266,7 +266,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
       <aside
         className={`
           relative hidden md:flex flex-col h-screen w-[240px]
-          bg-[#1C1E24] shadow-[4px_0_24px_rgba(0,0,0,0.4)]
+          bg-[#141414] border-r border-white/10
           flex-shrink-0
         `}
       >
