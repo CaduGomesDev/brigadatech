@@ -33,7 +33,7 @@ export function Logo({ size = 'md', variant = 'full' }: LogoProps) {
           </span>
           <div
             style={{
-              height: 2.2,
+              height: 1.8,
               width: hovered ? 144 : 40,
               borderRadius: 99,
               background: '#C40018',
